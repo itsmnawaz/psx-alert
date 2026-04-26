@@ -1,0 +1,19 @@
+version: "3.9"
+
+services:
+  psx-alert:
+    build: .
+    container_name: psx-alert
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    env_file:
+      - .env
+    volumes:
+      # Mount portfolio file so you can edit it without rebuilding
+      - ./portfolio.json:/app/portfolio.json
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/"]
+      interval: 30s
+      timeout: 10s
+      retries: 3

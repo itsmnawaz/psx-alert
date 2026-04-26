@@ -1,0 +1,32 @@
+{
+  "portfolio": [
+    {
+      "symbol": "OGDC",
+      "shares": 500,
+      "avg_buy_price": 185.50,
+      "stop_loss_price": 170.00
+    },
+    {
+      "symbol": "PPL",
+      "shares": 300,
+      "avg_buy_price": 120.00,
+      "stop_loss_price": null
+    },
+    {
+      "symbol": "HBL",
+      "shares": 200,
+      "avg_buy_price": 155.75,
+      "stop_loss_price": 140.00
+    },
+    {
+      "symbol": "ENGRO",
+      "shares": 150,
+      "avg_buy_price": 300.00,
+      "stop_loss_price": null
+    }
+  ],
+  "alert_settings": {
+    "drop_percentage_threshold": 5.0,
+    "check_interval_seconds": 60
+  }
+}
