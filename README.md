@@ -54,13 +54,13 @@ and optional stop-loss price:
     {
       "symbol": "OGDC",
       "shares": 500,
-      "avg_buy_price": 185.50,
-      "stop_loss_price": 170.00
+      "avg_buy_price": 185.5,
+      "stop_loss_price": 170.0
     },
     {
       "symbol": "PPL",
       "shares": 300,
-      "avg_buy_price": 120.00,
+      "avg_buy_price": 120.0,
       "stop_loss_price": null
     }
   ]
@@ -149,17 +149,17 @@ docker compose logs -f
 
 ## API Endpoints
 
-| Method | Endpoint            | Description                              |
-|--------|---------------------|------------------------------------------|
-| GET    | `/`                 | Health check, last scrape time           |
-| GET    | `/prices`           | All latest scraped PSX prices            |
-| GET    | `/portfolio`        | Holdings with live P&L                   |
-| POST   | `/check`            | Manually trigger scrape + alert check    |
-| POST   | `/portfolio/update` | Hot-reload portfolio (JSON body)         |
-| GET    | `/alerts/history`   | Recent alert dispatch log                |
-| GET    | `/scheduler/status` | Next run time, interval                  |
-| POST   | `/scheduler/pause`  | Pause auto-checks                        |
-| POST   | `/scheduler/resume` | Resume auto-checks                       |
+| Method | Endpoint            | Description                           |
+| ------ | ------------------- | ------------------------------------- |
+| GET    | `/`                 | Health check, last scrape time        |
+| GET    | `/prices`           | All latest scraped PSX prices         |
+| GET    | `/portfolio`        | Holdings with live P&L                |
+| POST   | `/check`            | Manually trigger scrape + alert check |
+| POST   | `/portfolio/update` | Hot-reload portfolio (JSON body)      |
+| GET    | `/alerts/history`   | Recent alert dispatch log             |
+| GET    | `/scheduler/status` | Next run time, interval               |
+| POST   | `/scheduler/pause`  | Pause auto-checks                     |
+| POST   | `/scheduler/resume` | Resume auto-checks                    |
 
 Swagger UI: http://localhost:8000/docs
 
@@ -167,13 +167,13 @@ Swagger UI: http://localhost:8000/docs
 
 ## Configuration Reference
 
-| Variable                  | Default    | Description                              |
-|---------------------------|------------|------------------------------------------|
-| `NOTIFICATION_CHANNEL`    | `sendgrid` | `sendgrid` or `ses`                      |
-| `SCRAPE_INTERVAL_SECONDS` | `60`       | How often to scrape PSX                  |
-| `DROP_PCT_THRESHOLD`      | `5.0`      | % drop from avg buy price to trigger     |
-| `ALERT_COOLDOWN_MINUTES`  | `60`       | Suppress repeat alerts per symbol        |
-| `PORTFOLIO_FILE`          | `portfolio.json` | Path to your holdings file         |
+| Variable                  | Default          | Description                          |
+| ------------------------- | ---------------- | ------------------------------------ |
+| `NOTIFICATION_CHANNEL`    | `sendgrid`       | `sendgrid` or `ses`                  |
+| `SCRAPE_INTERVAL_SECONDS` | `60`             | How often to scrape PSX              |
+| `DROP_PCT_THRESHOLD`      | `5.0`            | % drop from avg buy price to trigger |
+| `ALERT_COOLDOWN_MINUTES`  | `60`             | Suppress repeat alerts per symbol    |
+| `PORTFOLIO_FILE`          | `portfolio.json` | Path to your holdings file           |
 
 ---
 
@@ -207,8 +207,7 @@ APScheduler (every 60s)
 
 ## Notes
 
-- **Market hours**: PSX trades Mon–Fri, 09:30–15:30 PKT. You may want to pause
-  the scheduler outside market hours with `POST /scheduler/pause`.
+- **Market hours**: PSX trades Mon–Thu, 09:30–15:30 PKT, Friday 09:30-16:30 PKT.
 - **Playwright**: only activates as a fallback if the static HTML parse yields
   no prices. First run will download Chromium (~130 MB).
 - **Alert cooldown**: the same alert won't fire again for 60 minutes (configurable)
