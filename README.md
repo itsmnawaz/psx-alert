@@ -134,8 +134,8 @@ ALERT_TO_PHONE=+923001234567
 pip install -r requirements.txt
 playwright install chromium
 
-# Run the FastAPI server
-uvicorn app.main:app --reload --port 8000
+# Run the app
+python -m uvicorn app.main:app --reload --port 8000
 ```
 
 ### Option 2: Docker
