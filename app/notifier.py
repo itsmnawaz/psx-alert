@@ -239,14 +239,12 @@ def dispatch_alert(payload: AlertPayload) -> dict[str, bool]:
         results["ses_email"] = _send_ses(payload)
 
     # ── SMS (optional, additive) ───────────────────────────────────────
-    if os.getenv("TWILIO_ACCOUNT_SID"):
+    sms_channel = os.getenv("SMS_CHANNEL", "").lower()
+    if sms_channel == "twilio":
         results["twilio_sms"] = _send_twilio_sms(payload)
-
-    if os.getenv("SNS_TOPIC_ARN") or (
-        os.getenv("AWS_ACCESS_KEY_ID") and os.getenv("ALERT_TO_PHONE")
-        and not os.getenv("TWILIO_ACCOUNT_SID")
-    ):
+    elif sms_channel == "sns":
         results["sns_sms"] = _send_sns(payload)
+
 
     if not results:
         logger.error(

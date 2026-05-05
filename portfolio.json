@@ -3,25 +3,25 @@
     {
       "symbol": "OGDC",
       "shares": 500,
-      "avg_buy_price": 185.50,
-      "stop_loss_price": 170.00
+      "avg_buy_price": 320.0,
+      "stop_loss_price": 315.0
     },
     {
       "symbol": "PPL",
       "shares": 300,
-      "avg_buy_price": 120.00,
+      "avg_buy_price": 120.0,
       "stop_loss_price": null
     },
     {
       "symbol": "HBL",
       "shares": 200,
       "avg_buy_price": 155.75,
-      "stop_loss_price": 140.00
+      "stop_loss_price": 140.0
     },
     {
-      "symbol": "ENGRO",
+      "symbol": "ENGROH",
       "shares": 150,
-      "avg_buy_price": 300.00,
+      "avg_buy_price": 300.0,
       "stop_loss_price": null
     }
   ],

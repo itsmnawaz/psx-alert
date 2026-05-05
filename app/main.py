@@ -70,19 +70,28 @@ PORTFOLIO_FILE  = Path(os.getenv("PORTFOLIO_FILE", "portfolio.json"))
 SCRAPE_INTERVAL = int(os.getenv("SCRAPE_INTERVAL_SECONDS", "60"))
 
 # -- Market hours --------------------------------------------------------------
-PKT          = ZoneInfo("Asia/Karachi")
-MARKET_OPEN         = (9, 30)   # 09:30 PKT  Mon-Thu & Fri
-MARKET_CLOSE_WEEKDAY = (15, 30)  # 15:30 PKT  Mon-Thu
-MARKET_CLOSE_FRIDAY  = (16, 30)  # 16:30 PKT  Friday
+PKT = ZoneInfo("Asia/Karachi")
+
+def _parse_hhmm(val: str, default: tuple) -> tuple:
+    """Parse 'HH:MM' string into (hour, minute) tuple."""
+    try:
+        h, m = val.strip().split(":")
+        return (int(h), int(m))
+    except Exception:
+        return default
+
+MARKET_OPEN          = _parse_hhmm(os.getenv("MARKET_OPEN",          "09:30"), (9,  30))
+MARKET_CLOSE_WEEKDAY = _parse_hhmm(os.getenv("MARKET_CLOSE_WEEKDAY", "15:30"), (15, 30))
+MARKET_CLOSE_FRIDAY  = _parse_hhmm(os.getenv("MARKET_CLOSE_FRIDAY",  "16:30"), (16, 30))
 
 
 def _is_market_open() -> bool:
     """
-    Return True only during PSX trading hours (PKT):
-      Mon-Thu  09:30 - 15:30
-      Friday   09:30 - 16:30
-
-    PSX public holidays are not modelled here.
+    Return True only during PSX trading hours (PKT).
+    Configurable via .env:
+      MARKET_OPEN          = 09:30
+      MARKET_CLOSE_WEEKDAY = 15:30  (Mon-Thu)
+      MARKET_CLOSE_FRIDAY  = 16:30  (Friday)
     """
     now = datetime.now(PKT)
     weekday = now.weekday()   # Mon=0 ... Sun=6
@@ -125,7 +134,7 @@ async def _scrape_and_check() -> None:
     global _latest_prices, _last_scraped_at
 
     if not _is_market_open():
-        logger.debug(
+        logger.info(
             "Market closed at %s — skipping scrape",
             datetime.now(PKT).strftime("%H:%M %Z"),
         )
@@ -137,11 +146,21 @@ async def _scrape_and_check() -> None:
         import asyncio
         from scrapers.psx_spider import run_spider_sync
 
+        symbols = [h["symbol"].upper() for h in _portfolio]
+        if not symbols:
+            logger.warning("Portfolio is empty — nothing to scrape")
+            return
+
+        # run_spider_sync uses threads internally — run in executor
+        # to avoid blocking FastAPI's async event loop
         loop = asyncio.get_event_loop()
-        items: list[dict] = await loop.run_in_executor(None, run_spider_sync)
+        items: list[dict] = await loop.run_in_executor(
+            None, run_spider_sync, symbols
+        )
 
         if not items:
             logger.warning("Scraper returned no items — skipping alert check")
+            logger.warning("Last spider stderr (if any): check spider logs above")
             return
 
         price_map: dict[str, float] = {
