@@ -1,6 +1,6 @@
 # PSX Stock Alert System
 
-Scrapes **https://dps.psx.com.pk/indices** every minute using **Scrapy + Playwright**,
+Scrapes **https://dps.psx.com.pk/company/{symbol}** every minute using **Scrapy + Playwright**,
 then fires **email + SMS alerts** via SendGrid / AWS SES / Twilio / AWS SNS whenever
 any of your stocks:
 
@@ -183,7 +183,7 @@ Swagger UI: http://localhost:8000/docs
 APScheduler (every 60s)
        │
        ▼
-  Scrapy Spider ──► https://dps.psx.com.pk/indices
+  Scrapy Spider ──► https://dps.psx.com.pk/
        │              Strategy 1: embedded JSON in <script>
        │              Strategy 2: HTML <table> parsing
        │              Fallback:   Playwright JS rendering

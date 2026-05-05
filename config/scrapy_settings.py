@@ -5,7 +5,7 @@ SPIDER_MODULES = ["scrapers"]
 NEWSPIDER_MODULE = "scrapers"
 
 # Polite crawling
-ROBOTSTXT_OBEY = False   # PSX indices page is a dashboard, not standard crawl target
+ROBOTSTXT_OBEY = False   # PSX DPS page is a dashboard, not standard crawl target
 DOWNLOAD_DELAY = 2
 RANDOMIZE_DOWNLOAD_DELAY = True
 CONCURRENT_REQUESTS = 1
